@@ -1,0 +1,34 @@
+# Публікація чартів: для кожного чарта з новою версією chart-releaser пакує .tgz,
+# створює GitHub Release khai-web-<version> і оновлює index.yaml у гілці gh-pages
+# (GitHub Pages: https://danilustvolsky-arch.github.io/khai-devops-helm-charts).
+name: release
+on:
+  push:
+    branches: [main]
+    paths: ["charts/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Налаштувати git (коміти index.yaml у gh-pages)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: azure/setup-helm@v5
+      - name: Перевірити чарти
+        run: |
+          for c in charts/*/; do helm lint "$c"; helm template test "$c" > /dev/null; done
+      - uses: helm/chart-releaser-action@v1.9.0
+        with:
+          skip_existing: true
+        env:
+          CR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
