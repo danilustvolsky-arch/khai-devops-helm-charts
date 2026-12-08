@@ -1,0 +1,20 @@
+apiVersion: v1
+entries:
+  khai-web:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2026-12-08T23:46:58.423011303Z"
+    description: Веб-застосунок khai-devops-web (Flask) — ДЗ1/Завдання 3, KhAI гр.
+      156н
+    digest: a21450c9ec4c915e698dd83f5ccb2739ac2d2bf60e17ae724c65f1ae8a612648
+    home: https://github.com/danilustvolsky-arch/khai-devops-helm-charts
+    maintainers:
+    - name: Danylo Ustvolsky
+    name: khai-web
+    sources:
+    - https://github.com/danilustvolsky-arch/khai-devops-docker
+    type: application
+    urls:
+    - https://github.com/danilustvolsky-arch/khai-devops-helm-charts/releases/download/khai-web-0.1.0/khai-web-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-08T23:46:58.423022454Z"
