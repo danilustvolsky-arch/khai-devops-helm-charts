@@ -1,0 +1,9 @@
+# Файли, які не потрапляють у пакет чарта (.tgz)
+.DS_Store
+.git/
+.gitignore
+*.swp
+*.bak
+*.tmp
+.idea/
+.vscode/
