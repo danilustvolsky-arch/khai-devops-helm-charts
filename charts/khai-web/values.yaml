@@ -4,7 +4,7 @@ image:
   repository: ghcr.io/danilustvolsky-arch/khai-devops-web
   # Шаблонне значення: для запуску не використовується. CI репозиторію застосунку
   # (khai-devops-docker) замінює його на конкретну версію образу X.Y.<номер збірки>.
-  tag: "3.1.4"
+  tag: "3.2.5"
   pullPolicy: IfNotPresent
 service:
   type: ClusterIP
